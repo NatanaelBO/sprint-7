@@ -1,0 +1,25 @@
+.login-wrapper {
+  height: 100vh;
+}
+
+.login-banner {
+  background-color: #1a1a1a;
+  align-items: center;
+  justify-content: center;
+}
+
+.banner-img {
+  max-width: 90%;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 360px;
+  padding: 2rem;
+}
+
+.ford-logo {
+  height: 48px;
+}

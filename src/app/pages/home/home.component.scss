@@ -1,0 +1,14 @@
+.home-bg {
+  min-height: calc(100vh - 56px);
+  background-image: url('/assets/img/mustang.png');
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: contain;
+  background-color: #2d3f34;
+}
+
+.welcome-card {
+  max-width: 380px;
+  border-radius: 12px;
+  opacity: 0.95;
+}

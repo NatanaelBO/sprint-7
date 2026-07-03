@@ -1,0 +1,127 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark px-3">
+  <a class="navbar-brand" href="#">
+    <img src="assets/img/ford.png" alt="Ford" height="28">
+  </a>
+  <ul class="navbar-nav">
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/home">Home</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link active" routerLink="/dashboard">Dashboard</a>
+    </li>
+  </ul>
+</nav>
+
+<div class="container-fluid p-4">
+  <h3 class="mb-4">Dashboard FORD</h3>
+
+  <div class="alert alert-danger" *ngIf="vehiclesError">{{ vehiclesError }}</div>
+
+  <div class="row g-3">
+    <!-- Passo 8: cartao com campo de busca por nome do modelo -->
+    <div class="col-md-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <label class="form-label fw-bold">Veículo</label>
+          <input
+            type="text"
+            class="form-control mb-2"
+            placeholder="Buscar modelo..."
+            [formControl]="modelSearchControl">
+
+          <div class="list-group model-list" *ngIf="filteredVehicles.length">
+            <button
+              type="button"
+              class="list-group-item list-group-item-action"
+              *ngFor="let v of filteredVehicles"
+              [class.active]="selectedVehicle?.id === v.id"
+              (click)="selectVehicle(v)">
+              {{ v.vehicle }}
+            </button>
+          </div>
+          <div class="text-muted small" *ngIf="!filteredVehicles.length && !loadingVehicles">
+            Nenhum modelo encontrado.
+          </div>
+          <div class="text-muted small" *ngIf="loadingVehicles">Carregando veículos...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Passo 9: total de vendas, conectados, software atualizado -->
+    <div class="col-md-3" *ngIf="selectedVehicle as v">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h6 class="text-muted">Total de Vendas</h6>
+          <p class="fs-4 fw-bold">{{ v.volumetotal | number }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3" *ngIf="selectedVehicle as v">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h6 class="text-muted">Conectados</h6>
+          <p class="fs-4 fw-bold">{{ v.connected | number }}</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3" *ngIf="selectedVehicle as v">
+      <div class="card h-100 text-center">
+        <div class="card-body">
+          <h6 class="text-muted">Update Software</h6>
+          <p class="fs-4 fw-bold">{{ v.softwareUpdates | number }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Passo 10: imagem do veiculo, ao centro -->
+  <div class="row mt-4" *ngIf="selectedVehicle as v">
+    <div class="col-12 d-flex justify-content-center">
+      <img [src]="v.img" [alt]="v.vehicle" class="vehicle-image">
+    </div>
+  </div>
+
+  <!-- Passo 11: tabela com busca por VIN -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-body">
+          <label class="form-label fw-bold">Código - Vin</label>
+          <input
+            type="text"
+            class="form-control mb-3"
+            placeholder="Ex: 2FRHDUYS2Y63NHD22454"
+            [formControl]="vinSearchControl">
+
+          <div class="text-muted small mb-2" *ngIf="loadingVin">Buscando dados do veículo...</div>
+          <div class="alert alert-warning py-2" *ngIf="vinError">{{ vinError }}</div>
+
+          <table class="table table-striped" *ngIf="vehicleData as d">
+            <thead>
+              <tr>
+                <th>Odômetro</th>
+                <th>Nível de Combustível</th>
+                <th>Status</th>
+                <th>Lat.</th>
+                <th>Long.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>{{ d.odometro | number }} Km</td>
+                <td>{{ d.nivelCombustivel }} %</td>
+                <td>
+                  <span class="badge" [class.bg-success]="d.status === 'on'" [class.bg-secondary]="d.status === 'off'">
+                    {{ d.status }}
+                  </span>
+                </td>
+                <td>{{ d.lat }}</td>
+                <td>{{ d.long }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
